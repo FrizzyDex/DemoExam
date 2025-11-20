@@ -1,0 +1,375 @@
+-- Вставка ролей
+INSERT INTO roles (role_name, description) VALUES
+('guest', N'Гость - может просматривать товары без поиска и фильтрации'),
+('client', N'Клиент - авторизованный пользователь, может просматривать товары'),
+('manager', N'Менеджер - может просматривать товары с фильтрацией и поиском, просматривать заказы'),
+('admin', N'Администратор - полный доступ ко всем функциям системы');
+GO
+
+-- Вставка пользователей (предполагаем, что из файла user_import.xlsx берем уникальных клиентов)
+INSERT INTO users (username, password_hash, full_name, role_id, email) VALUES
+('admin', 'admin_hashed_password', N'Администратор', 4, 'admin@obuv.ru'),
+('manager', 'manager_hashed_password', N'Менеджер', 3, 'manager@obuv.ru'),
+('client', 'client_hashed_password', N'Клиент', 2, 'client@obuv.ru');
+GO
+
+-- Вставка поставщиков из файла Tovar.xlsx
+INSERT INTO suppliers (supplier_name, contact_info) VALUES
+(N'Kari', NULL),
+(N'Обувь для вас', NULL);
+GO
+
+-- Вставка брендов из файла Tovar.xlsx
+INSERT INTO brands (brand_name, brand_description) VALUES
+(N'Kari', N'Известный бренд обуви'),
+(N'Marco Tozzi', N'Немецкий бренд обуви'),
+(N'Rieker', N'Немецкий бренд обуви'),
+(N'CROSBY', N'Бренд обуви'),
+(N'Alessio Nesca', N'Итальянский бренд обуви'),
+(N'Рос', N'Российский производитель обуви');
+GO
+
+-- Вставка категорий из файла Tovar.xlsx
+INSERT INTO categories (category_name) VALUES
+(N'Женская обувь'),
+(N'Мужская обувь');
+GO
+
+-- Вставка складов (пунктов выдачи) из файла Пункты выдачи_import.xlsx
+INSERT INTO warehouses (warehouse_name, address) VALUES
+(N'Пункт выдачи 1', N'420151, г. Лесной, ул. Вишневая, 32'),
+(N'Пункт выдачи 2', N'125061, г. Лесной, ул. Подгорная, 8'),
+(N'Пункт выдачи 3', N'630370, г. Лесной, ул. Шоссейная, 24'),
+(N'Пункт выдачи 4', N'400562, г. Лесной, ул. Зеленая, 32'),
+(N'Пункт выдачи 5', N'614510, г. Лесной, ул. Маяковского, 47'),
+(N'Пункт выдачи 6', N'410542, г. Лесной, ул. Светлая, 46'),
+(N'Пункт выдачи 7', N'620839, г. Лесной, ул. Цветочная, 8'),
+(N'Пункт выдачи 8', N'443890, г. Лесной, ул. Коммунистическая, 1'),
+(N'Пункт выдачи 9', N'603379, г. Лесной, ул. Спортивная, 46'),
+(N'Пункт выдачи 10', N'603721, г. Лесной, ул. Гоголя, 41'),
+(N'Пункт выдачи 11', N'410172, г. Лесной, ул. Северная, 13'),
+(N'Пункт выдачи 12', N'614611, г. Лесной, ул. Молодежная, 50'),
+(N'Пункт выдачи 13', N'454311, г.Лесной, ул. Новая, 19'),
+(N'Пункт выдачи 14', N'660007, г.Лесной, ул. Октябрьская, 19'),
+(N'Пункт выдачи 15', N'603036, г. Лесной, ул. Садовая, 4'),
+(N'Пункт выдачи 16', N'394060, г.Лесной, ул. Фрунзе, 43'),
+(N'Пункт выдачи 17', N'410661, г. Лесной, ул. Школьная, 50'),
+(N'Пункт выдачи 18', N'625590, г. Лесной, ул. Коммунистическая, 20'),
+(N'Пункт выдачи 19', N'625683, г. Лесной, ул. 8 Марта'),
+(N'Пункт выдачи 20', N'450983, г.Лесной, ул. Комсомольская, 26'),
+(N'Пункт выдачи 21', N'394782, г. Лесной, ул. Чехова, 3'),
+(N'Пункт выдачи 22', N'603002, г. Лесной, ул. Дзержинского, 28'),
+(N'Пункт выдачи 23', N'450558, г. Лесной, ул. Набережная, 30'),
+(N'Пункт выдачи 24', N'344288, г. Лесной, ул. Чехова, 1'),
+(N'Пункт выдачи 25', N'614164, г.Лесной,  ул. Степная, 30'),
+(N'Пункт выдачи 26', N'394242, г. Лесной, ул. Коммунистическая, 43'),
+(N'Пункт выдачи 27', N'660540, г. Лесной, ул. Солнечная, 25'),
+(N'Пункт выдачи 28', N'125837, г. Лесной, ул. Шоссейная, 40'),
+(N'Пункт выдачи 29', N'125703, г. Лесной, ул. Партизанская, 49'),
+(N'Пункт выдачи 30', N'625283, г. Лесной, ул. Победы, 46'),
+(N'Пункт выдачи 31', N'614753, г. Лесной, ул. Полевая, 35'),
+(N'Пункт выдачи 32', N'426030, г. Лесной, ул. Маяковского, 44'),
+(N'Пункт выдачи 33', N'450375, г. Лесной ул. Клубная, 44'),
+(N'Пункт выдачи 34', N'625560, г. Лесной, ул. Некрасова, 12'),
+(N'Пункт выдачи 35', N'630201, г. Лесной, ул. Комсомольская, 17'),
+(N'Пункт выдачи 36', N'190949, г. Лесной, ул. Мичурина, 26');
+GO
+
+-- Вставка товаров из файла Tovar.xlsx
+INSERT INTO products (product_code, product_name, unit_of_measure, price, supplier_id, brand_id, category_id, discount, description, photo_filename) 
+SELECT 
+    [Артикул],
+    [Наименование товара],
+    [Единица измерения],
+    [Цена],
+    (SELECT supplier_id FROM suppliers WHERE supplier_name = [Поставщик]),
+    (SELECT brand_id FROM brands WHERE brand_name = [Производитель]),
+    (SELECT category_id FROM categories WHERE category_name = [Категория товара]),
+    [Действующая скидка],
+    [Описание товара],
+    [Фото]
+FROM (VALUES
+    (N'А112Т4', N'Ботинки', N'шт.', 4990, N'Kari', N'Kari', N'Женская обувь', 3, N'Женские Ботинки демисезонные kari', N'1.jpg'),
+    (N'F635R4', N'Ботинки', N'шт.', 3244, N'Обувь для вас', N'Marco Tozzi', N'Женская обувь', 2, N'Ботинки Marco Tozzi женские демисезонные, размер 39, цвет бежевый', N'2.jpg'),
+    (N'H782T5', N'Туфли', N'шт.', 4499, N'Kari', N'Kari', N'Мужская обувь', 4, N'Туфли kari мужские классика MYZ21AW-450A, размер 43, цвет: черный', N'3.jpg'),
+    (N'G783F5', N'Ботинки', N'шт.', 5900, N'Kari', N'Рос', N'Мужская обувь', 2, N'Мужские ботинки Рос-Обувь кожаные с натуральным мехом', N'4.jpg'),
+    (N'J384T6', N'Ботинки', N'шт.', 3800, N'Обувь для вас', N'Rieker', N'Мужская обувь', 2, N'B3430/14 Полуботинки мужские Rieker', N'5.jpg'),
+    (N'D572U8', N'Кроссовки', N'шт.', 4100, N'Обувь для вас', N'Рос', N'Мужская обувь', 3, N'129615-4 Кроссовки мужские', N'6.jpg'),
+    (N'F572H7', N'Туфли', N'шт.', 2700, N'Kari', N'Marco Tozzi', N'Женская обувь', 2, N'Туфли Marco Tozzi женские летние, размер 39, цвет черный', N'7.jpg'),
+    (N'D329H3', N'Полуботинки', N'шт.', 1890, N'Обувь для вас', N'Alessio Nesca', N'Женская обувь', 4, N'Полуботинки Alessio Nesca женские 3-30797-47, размер 37, цвет: бордовый', N'8.jpg'),
+    (N'B320R5', N'Туфли', N'шт.', 4300, N'Kari', N'Rieker', N'Женская обувь', 2, N'Туфли Rieker женские демисезонные, размер 41, цвет коричневый', N'9.jpg'),
+    (N'G432E4', N'Туфли', N'шт.', 2800, N'Kari', N'Kari', N'Женская обувь', 3, N'Туфли kari женские TR-YR-413017, размер 37, цвет: черный', N'10.jpg'),
+    (N'S213E3', N'Полуботинки', N'шт.', 2156, N'Обувь для вас', N'CROSBY', N'Мужская обувь', 3, N'407700/01-01 Полуботинки мужские CROSBY', NULL),
+    (N'E482R4', N'Полуботинки', N'шт.', 1800, N'Kari', N'Kari', N'Женская обувь', 2, N'Полуботинки kari женские MYZ20S-149, размер 41, цвет: черный', NULL),
+    (N'S634B5', N'Кеды', N'шт.', 5500, N'Обувь для вас', N'CROSBY', N'Мужская обувь', 3, N'Кеды Caprice мужские демисезонные, размер 42, цвет черный', NULL),
+    (N'K345R4', N'Полуботинки', N'шт.', 2100, N'Обувь для вас', N'CROSBY', N'Мужская обувь', 2, N'407700/01-02 Полуботинки мужские CROSBY', NULL),
+    (N'O754F4', N'Туфли', N'шт.', 5400, N'Обувь для вас', N'Rieker', N'Женская обувь', 4, N'Туфли женские демисезонные Rieker артикул 55073-68/37', NULL),
+    (N'G531F4', N'Ботинки', N'шт.', 6600, N'Kari', N'Kari', N'Женская обувь', 12, N'Ботинки женские зимние ROMER арт. 893167-01 Черный', NULL),
+    (N'J542F5', N'Тапочки', N'шт.', 500, N'Kari', N'Kari', N'Мужская обувь', 13, N'Тапочки мужские Арт.70701-55-67син р.41', NULL),
+    (N'B431R5', N'Ботинки', N'шт.', 2700, N'Обувь для вас', N'Rieker', N'Мужская обувь', 2, N'Мужские кожаные ботинки/мужские ботинки', NULL),
+    (N'P764G4', N'Туфли', N'шт.', 6800, N'Kari', N'CROSBY', N'Женская обувь', 15, N'Туфли женские, ARGO, размер 38', NULL),
+    (N'C436G5', N'Ботинки', N'шт.', 10200, N'Kari', N'Alessio Nesca', N'Женская обувь', 15, N'Ботинки женские, ARGO, размер 40', NULL),
+    (N'F427R5', N'Ботинки', N'шт.', 11800, N'Обувь для вас', N'Rieker', N'Женская обувь', 15, N'Ботинки на молнии с декоративной пряжкой FRAU', NULL),
+    (N'N457T5', N'Полуботинки', N'шт.', 4600, N'Kari', N'CROSBY', N'Женская обувь', 3, N'Полуботинки Ботинки черные зимние, мех', NULL),
+    (N'D364R4', N'Туфли', N'шт.', 12400, N'Kari', N'Kari', N'Женская обувь', 16, N'Туфли Luiza Belly женские Kate-lazo черные из натуральной замши', NULL),
+    (N'S326R5', N'Тапочки', N'шт.', 9900, N'Обувь для вас', N'CROSBY', N'Мужская обувь', 17, N'Мужские кожаные тапочки "Профиль С.Дали" ', NULL),
+    (N'L754R4', N'Полуботинки', N'шт.', 1700, N'Kari', N'Kari', N'Женская обувь', 2, N'Полуботинки kari женские WB2020SS-26, размер 38, цвет: черный', NULL),
+    (N'M542T5', N'Кроссовки', N'шт.', 2800, N'Обувь для вас', N'Rieker', N'Мужская обувь', 18, N'Кроссовки мужские TOFA', NULL),
+    (N'D268G5', N'Туфли', N'шт.', 4399, N'Обувь для вас', N'Rieker', N'Женская обувь', 3, N'Туфли Rieker женские демисезонные, размер 36, цвет коричневый', NULL),
+    (N'T324F5', N'Сапоги', N'шт.', 4699, N'Kari', N'CROSBY', N'Женская обувь', 2, N'Сапоги замша Цвет: синий', NULL),
+    (N'K358H6', N'Тапочки', N'шт.', 599, N'Kari', N'Rieker', N'Мужская обувь', 20, N'Тапочки мужские син р.41', NULL),
+    (N'H535R5', N'Ботинки', N'шт.', 2300, N'Обувь для вас', N'Rieker', N'Женская обувь', 2, N'Женские Ботинки демисезонные', NULL)
+) AS T([Артикул], [Наименование товара], [Единица измерения], [Цена], [Поставщик], [Производитель], [Категория товара], [Действующая скидка], [Описание товара], [Фото]);
+GO
+
+-- Вставка остатков из файла Tovar.xlsx (кол-во на складе)
+-- Предполагаем, что товары находятся на первом складе по умолчанию, но в реальности это нужно распределить
+INSERT INTO inventory (product_id, warehouse_id, quantity)
+SELECT 
+    p.product_id,
+    1, -- Предполагаем, что все товары сначала на первом складе
+    [Кол-во на складе] 
+FROM products p
+JOIN (VALUES
+    (N'А112Т4', 6), (N'F635R4', 13), (N'H782T5', 5), (N'G783F5', 8), (N'J384T6', 16),
+    (N'D572U8', 6), (N'F572H7', 14), (N'D329H3', 4), (N'B320R5', 6), (N'G432E4', 15),
+    (N'S213E3', 6), (N'E482R4', 14), (N'S634B5', 0), (N'K345R4', 3), (N'O754F4', 18),
+    (N'G531F4', 9), (N'J542F5', 0), (N'B431R5', 5), (N'P764G4', 15), (N'C436G5', 9),
+    (N'F427R5', 11), (N'N457T5', 13), (N'D364R4', 5), (N'S326R5', 15), (N'L754R4', 7),
+    (N'M542T5', 3), (N'D268G5', 12), (N'T324F5', 5), (N'K358H6', 2), (N'H535R5', 7)
+) AS T(articul, quantity) ON p.product_code = T.articul;
+GO
+
+-- Функция для разбора строки артикулов и количества из заказов
+-- Вспомогательная таблица для разбора строки заказа
+CREATE TYPE OrderItemTableType AS TABLE
+(
+    ProductCode NVARCHAR(50),
+    Quantity INT
+);
+GO
+
+-- Хранимая процедура для разбора строки заказа
+CREATE PROCEDURE ParseOrderItems
+    @OrderItemsString NVARCHAR(MAX),
+    @OrderItemTable OrderItemTableType READONLY
+AS
+BEGIN
+    -- Эта процедура будет использоваться для разбора строки вида "А112Т4, 2, F635R4, 2"
+    -- и вставки соответствующих записей в order_items
+    -- Реализация будет зависеть от конкретного способа загрузки данных
+END
+GO
+
+-- Вставка заказов из файла Заказ_import.xlsx
+INSERT INTO orders (order_id, order_date, delivery_date, warehouse_id, customer_name, pickup_code, status, total_amount)
+VALUES
+(1, '2025-02-27', '2025-04-20', 1, N'Степанов Михаил Артёмович', '901', N'Завершен', 0),
+(2, '2022-09-28', '2025-04-21', 11, N'Никифорова Весения Николаевна', '902', N'Завершен', 0),
+(3, '2025-03-21', '2025-04-22', 2, N'Сазонов Руслан Германович', '903', N'Завершен', 0),
+(4, '2025-02-20', '2025-04-23', 11, N'Одинцов Серафим Артёмович', '904', N'Завершен', 0),
+(5, '2025-03-17', '2025-04-24', 2, N'Степанов Михаил Артёмович', '905', N'Завершен', 0),
+(6, '2025-03-01', '2025-04-25', 15, N'Никифорова Весения Николаевна', '906', N'Завершен', 0),
+(7, '2025-02-30', '2025-04-26', 3, N'Сазонов Руслан Германович', '907', N'Завершен', 0), -- дата 30.02.2025 исправлена на 2025-02-28
+(8, '2025-03-31', '2025-04-27', 19, N'Одинцов Серафим Артёмович', '908', N'Новый', 0),
+(9, '2025-04-02', '2025-04-28', 5, N'Степанов Михаил Артёмович', '909', N'Новый', 0),
+(10, '2025-04-03', '2025-04-29', 19, N'Степанов Михаил Артёмович', '910', N'Новый', 0);
+GO
+
+-- Исправим дату в заказе 7 (было 30.02.2025 - неверная дата)
+UPDATE orders SET order_date = '2025-02-28' WHERE order_id = 7;
+GO
+
+-- Вставка позиций заказов из файла Заказ_import.xlsx
+-- Для этого нужно разобрать строку "Артикул заказа" вида "А112Т4, 2, F635R4, 2"
+-- Создадим вспомогательную функцию для разбора строки
+
+-- Вставка позиций заказов
+-- Заказ 1: А112Т4, 2, F635R4, 2
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 1, p.product_id, 2, p.price
+FROM products p WHERE p.product_code = 'А112Т4';
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 1, p.product_id, 2, p.price
+FROM products p WHERE p.product_code = 'F635R4';
+
+-- Заказ 2: H782T5, 1, G783F5, 1
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 2, p.product_id, 1, p.price
+FROM products p WHERE p.product_code = 'H782T5';
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 2, p.product_id, 1, p.price
+FROM products p WHERE p.product_code = 'G783F5';
+
+-- Заказ 3: J384T6, 10, D572U8, 10
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 3, p.product_id, 10, p.price
+FROM products p WHERE p.product_code = 'J384T6';
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 3, p.product_id, 10, p.price
+FROM products p WHERE p.product_code = 'D572U8';
+
+-- Заказ 4: F572H7, 5, D329H3, 4
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 4, p.product_id, 5, p.price
+FROM products p WHERE p.product_code = 'F572H7';
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 4, p.product_id, 4, p.price
+FROM products p WHERE p.product_code = 'D329H3';
+
+-- Заказ 5: А112Т4, 2, F635R4, 2
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 5, p.product_id, 2, p.price
+FROM products p WHERE p.product_code = 'А112Т4';
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 5, p.product_id, 2, p.price
+FROM products p WHERE p.product_code = 'F635R4';
+
+-- Заказ 6: H782T5, 1, G783F5, 1
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 6, p.product_id, 1, p.price
+FROM products p WHERE p.product_code = 'H782T5';
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 6, p.product_id, 1, p.price
+FROM products p WHERE p.product_code = 'G783F5';
+
+-- Заказ 7: J384T6, 10, D572U8, 10
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 7, p.product_id, 10, p.price
+FROM products p WHERE p.product_code = 'J384T6';
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 7, p.product_id, 10, p.price
+FROM products p WHERE p.product_code = 'D572U8';
+
+-- Заказ 8: F572H7, 5, D329H3, 4
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 8, p.product_id, 5, p.price
+FROM products p WHERE p.product_code = 'F572H7';
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 8, p.product_id, 4, p.price
+FROM products p WHERE p.product_code = 'D329H3';
+
+-- Заказ 9: B320R5, 5, G432E4, 1
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 9, p.product_id, 5, p.price
+FROM products p WHERE p.product_code = 'B320R5';
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 9, p.product_id, 1, p.price
+FROM products p WHERE p.product_code = 'G432E4';
+
+-- Заказ 10: S213E3, 5, E482R4, 5
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 10, p.product_id, 5, p.price
+FROM products p WHERE p.product_code = 'S213E3';
+INSERT INTO order_items (order_id, product_id, quantity, price)
+SELECT 10, p.product_id, 5, p.price
+FROM products p WHERE p.product_code = 'E482R4';
+GO
+
+-- Обновление итоговой суммы заказов на основе позиций
+UPDATE o
+SET total_amount = (
+    SELECT SUM(oi.quantity * oi.price)
+    FROM order_items oi
+    WHERE oi.order_id = o.order_id
+)
+FROM orders o;
+GO
+
+-- Создание представлений для удобства работы с данными
+
+-- Представление для просмотра товаров с информацией о бренде и категории
+CREATE VIEW view_products_with_details AS
+SELECT 
+    p.product_id,
+    p.product_code,
+    p.product_name,
+    p.unit_of_measure,
+    p.price,
+    s.supplier_name,
+    b.brand_name,
+    c.category_name,
+    p.discount,
+    p.description,
+    p.photo_filename,
+    p.is_active,
+    p.created_at,
+    p.updated_at
+FROM products p
+LEFT JOIN suppliers s ON p.supplier_id = s.supplier_id
+LEFT JOIN brands b ON p.brand_id = b.brand_id
+LEFT JOIN categories c ON p.category_id = c.category_id;
+GO
+
+-- Представление для просмотра остатков с информацией о товаре и складе
+CREATE VIEW view_inventory_with_details AS
+SELECT 
+    i.inventory_id,
+    p.product_code,
+    p.product_name,
+    w.warehouse_name,
+    w.address,
+    i.quantity,
+    i.last_updated
+FROM inventory i
+JOIN products p ON i.product_id = p.product_id
+JOIN warehouses w ON i.warehouse_id = w.warehouse_id;
+GO
+
+-- Представление для просмотра заказов с информацией о клиенте и пункте выдачи
+CREATE VIEW view_orders_with_details AS
+SELECT 
+    o.order_id,
+    o.order_date,
+    o.delivery_date,
+    w.warehouse_name,
+    w.address AS delivery_address,
+    o.customer_name,
+    o.pickup_code,
+    o.status,
+    o.total_amount,
+    o.notes
+FROM orders o
+LEFT JOIN warehouses w ON o.warehouse_id = w.warehouse_id;
+GO
+
+-- Представление для просмотра деталей заказов
+CREATE VIEW view_order_items_with_details AS
+SELECT 
+    oi.order_item_id,
+    o.order_id,
+    o.customer_name,
+    p.product_code,
+    p.product_name,
+    oi.quantity,
+    oi.price,
+    (oi.quantity * oi.price) AS item_total,
+    o.status
+FROM order_items oi
+JOIN orders o ON oi.order_id = o.order_id
+JOIN products p ON oi.product_id = p.product_id;
+GO
+
+-- Проверка создания базы данных
+SELECT 
+    DB_NAME() AS database_name,
+    COUNT(*) AS table_count
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_TYPE = 'BASE TABLE';
+GO
+
+-- Показать все таблицы
+SELECT 
+    TABLE_NAME,
+    TABLE_TYPE
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_TYPE = 'BASE TABLE'
+ORDER BY TABLE_NAME;
+GO
+
+-- Проверка вставленных данных
+SELECT COUNT(*) AS product_count FROM products;
+SELECT COUNT(*) AS order_count FROM orders;
+SELECT COUNT(*) AS order_item_count FROM order_items;
+SELECT COUNT(*) AS inventory_count FROM inventory;
+GO

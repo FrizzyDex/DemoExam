@@ -1,0 +1,18 @@
+-- Убедитесь, что inventory пуста
+DELETE FROM inventory;
+DBCC CHECKIDENT ('inventory', RESEED, 0);
+GO
+
+-- Вставка остатков напрямую
+INSERT INTO inventory (product_id, warehouse_id, quantity)
+SELECT p.product_id, 1, qty.value
+FROM products p
+JOIN (VALUES
+    (N'А112Т4', 6), (N'F635R4', 13), (N'H782T5', 5), (N'G783F5', 8), (N'J384T6', 16),
+    (N'D572U8', 6), (N'F572H7', 14), (N'D329H3', 4), (N'B320R5', 6), (N'G432E4', 15),
+    (N'S213E3', 6), (N'E482R4', 14), (N'S634B5', 0), (N'K345R4', 3), (N'O754F4', 18),
+    (N'G531F4', 9), (N'J542F5', 0), (N'B431R5', 5), (N'P764G4', 15), (N'C436G5', 9),
+    (N'F427R5', 11), (N'N457T5', 13), (N'D364R4', 5), (N'S326R5', 15), (N'L754R4', 7),
+    (N'M542T5', 3), (N'D268G5', 12), (N'T324F5', 5), (N'K358H6', 2), (N'H535R5', 7)
+) AS qty(code, value) ON p.product_code = qty.code;
+GO
